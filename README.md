@@ -71,6 +71,14 @@ Process lists can be imported and exported via `kest.json` ([schema](schemas/kes
 
 The offline language server analyzes q and k files matched by `q-lang-server.sourceFiles.includeGlob`. To improve parsing accuracy, add `;` to mark the end of a statement when needed.
 
+The extension starts the standalone `qls` executable from [`q-lang-server`](https://pypi.org/project/q-lang-server/). If VS Code reports `spawn qls ENOENT`, install the language server and reload VS Code:
+
+```sh
+uv tool install q-lang-server
+```
+
+You can also install it with `pip` or `pipx`, as long as the installed `qls` executable is available on VS Code's `PATH`.
+
 ### Linter and formatter directives
 
 - `// q-lang-server-ignore-linter` — ignore linter for the following block
